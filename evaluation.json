@@ -1,0 +1,139 @@
+[
+  {
+    "question": "What is the deadline to return an unopened product?",
+    "evidence": {
+      "doc_id": "returns",
+      "quote": "Customers may return unopened products within 30 calendar days of delivery."
+    }
+  },
+  {
+    "question": "How will I receive a refund after inspection?",
+    "evidence": {
+      "doc_id": "returns",
+      "quote": "Refunds are credited to the original payment method within five business days of inspection."
+    }
+  },
+  {
+    "question": "What is the nightly lodging reimbursement limit?",
+    "evidence": {
+      "doc_id": "travel",
+      "quote": "The maximum nightly lodging reimbursement is 140 EUR before taxes."
+    }
+  },
+  {
+    "question": "Do I need receipts to get lodging reimbursed?",
+    "evidence": {
+      "doc_id": "travel",
+      "quote": "Hotel receipts are required for all lodging reimbursements."
+    }
+  },
+  {
+    "question": "For how long are experiment logs retained?",
+    "evidence": {
+      "doc_id": "archive",
+      "quote": "The research archive retains experiment logs for 18 months."
+    }
+  },
+  {
+    "question": "When are raw survey responses deleted?",
+    "evidence": {
+      "doc_id": "archive",
+      "quote": "Raw survey responses are deleted after 90 days."
+    }
+  },
+  {
+    "question": "Who is authorized to approve a rollback?",
+    "evidence": {
+      "doc_id": "build",
+      "quote": "Only the release lead can approve a rollback."
+    }
+  },
+  {
+    "question": "Which day are staging release notes published?",
+    "evidence": {
+      "doc_id": "build",
+      "quote": "The build team publishes staging release notes every Tuesday."
+    }
+  },
+  {
+    "question": "How many security keys do privileged accounts need?",
+    "evidence": {
+      "doc_id": "security",
+      "quote": "Staff must register two hardware security keys for privileged accounts."
+    }
+  },
+  {
+    "question": "How frequently are shared service passwords reset?",
+    "evidence": {
+      "doc_id": "security",
+      "quote": "Shared service passwords rotate every 60 days."
+    }
+  },
+  {
+    "question": "When do packages to distant islands ship?",
+    "evidence": {
+      "doc_id": "shipping",
+      "quote": "Packages to remote islands ship on Fridays."
+    }
+  },
+  {
+    "question": "Where can I return expired book loans?",
+    "evidence": {
+      "doc_id": "library",
+      "quote": "Overdue books can be returned through the after-hours drop box."
+    }
+  },
+  {
+    "question": "When does the reading room shut on weekdays?",
+    "evidence": {
+      "doc_id": "library",
+      "quote": "The reading room closes at 19:00 on weekdays."
+    }
+  },
+  {
+    "question": "What is the duration of a volunteer orientation?",
+    "evidence": {
+      "doc_id": "volunteer",
+      "quote": "New volunteers attend a two-hour onboarding session."
+    }
+  },
+  {
+    "question": "How far in advance are volunteer shifts scheduled?",
+    "evidence": {
+      "doc_id": "volunteer",
+      "quote": "Volunteer shifts are scheduled four weeks in advance."
+    }
+  },
+  {
+    "question": "Does the hotel policy cover conference registration fees?",
+    "evidence": null
+  },
+  {
+    "question": "Can I return an opened product in person?",
+    "evidence": null
+  },
+  {
+    "question": "How much does a new passport cost?",
+    "evidence": null
+  },
+  {
+    "question": "What happens if I submit expense claims late?",
+    "evidence": null
+  },
+  {
+    "question": "What encryption protects the backup servers?",
+    "evidence": null
+  },
+  {
+    "question": "Can children volunteer without parental consent?",
+    "evidence": null
+  },
+  {
+    "question": "How often do salary bands change?",
+    "evidence": null
+  },
+  {
+    "question": "What is the refund policy for train tickets?",
+    "evidence": null
+  }
+]

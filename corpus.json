@@ -1,0 +1,10 @@
+[
+  {"id":"returns","title":"Returns playbook","text":"Customers may return unopened products within 30 calendar days of delivery.\nThe returns team sends a prepaid shipping label for damaged orders.\nRefunds are credited to the original payment method within five business days of inspection."},
+  {"id":"travel","title":"Travel policy","text":"Employees must book domestic train travel in standard class.\nThe maximum nightly lodging reimbursement is 140 EUR before taxes.\nHotel receipts are required for all lodging reimbursements."},
+  {"id":"archive","title":"Research archive","text":"The research archive retains experiment logs for 18 months.\nRaw survey responses are deleted after 90 days.\nArchive access is reviewed each quarter by the research lead."},
+  {"id":"build","title":"Build and release handbook","text":"Production release artifacts are retained for 12 months.\nThe build team publishes staging release notes every Tuesday.\nOnly the release lead can approve a rollback."},
+  {"id":"security","title":"Account security handbook","text":"Staff must register two hardware security keys for privileged accounts.\nThe help desk revokes lost credentials when employees report the incident.\nShared service passwords rotate every 60 days."},
+  {"id":"shipping","title":"Shipping desk guide","text":"The shipping desk dispatches replacement products within two business days.\nPackages to remote islands ship on Fridays.\nShipping notices include the carrier tracking number."},
+  {"id":"library","title":"Community library rules","text":"Library members may borrow up to six books at a time.\nOverdue books can be returned through the after-hours drop box.\nThe reading room closes at 19:00 on weekdays."},
+  {"id":"volunteer","title":"Volunteer guide","text":"New volunteers attend a two-hour onboarding session.\nVolunteer shifts are scheduled four weeks in advance.\nThe coordinator confirms the schedule by email."}
+]

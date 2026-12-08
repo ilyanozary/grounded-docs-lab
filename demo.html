@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grounded Docs Lab | Local Document Question Answering</title>
+<meta name="description" content="Ask a local document search engine. Inspect verbatim evidence, precise citation spans, and abstention with no API keys.">
+<style>
+:root{color-scheme:dark;--bg:#0e161b;--panel:#172229;--text:#eff6f5;--dim:#b3c2c6;--lime:#c0fb85;--line:#364850}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 10%,#1d362f,transparent 55%),var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{width:min(920px,92vw);margin:0 auto;padding:52px 0 64px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
+.kicker,.status,dt{font:600 .75rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}.kicker,.status{color:var(--lime)}.local{color:var(--dim);font-size:.76rem}h1{font-size:clamp(2.5rem,7vw,5.25rem);line-height:1;letter-spacing:-.075em;margin:40px 0 14px}p{color:var(--dim);margin:.65rem 0 1.25rem}.lead{max-width:60ch}
+section{margin-top:24px;padding:clamp(16px,4vw,27px);background:var(--panel);border:1px solid var(--line);border-radius:16px}label,h2{display:block;font-weight:650}h2{font-size:1.15rem;margin:0 0 .85rem}.inputrow{display:flex;gap:12px;margin:9px 0 16px}input{width:100%;min-width:0;background:#0e161b;color:inherit;border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit}button{background:var(--lime);color:#142010;border:0;border-radius:8px;padding:.7rem 1rem;font:600 .9rem system-ui;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}button:disabled{opacity:.6;cursor:wait}.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{color:var(--dim);background:transparent;border:1px solid var(--line);padding:6px 10px}.chips button:hover{color:var(--lime)}blockquote{margin:12px 0;padding:14px;background:#0e161b;border-left:3px solid var(--lime);border-radius:4px}small,footer,summary,li{color:var(--dim)}summary{cursor:pointer;margin-top:18px}li{margin:8px 0}footer{margin-top:28px;font-size:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}dl{display:flex;flex-wrap:wrap;gap:1rem}dd{margin:4px 0;font: .84rem ui-monospace,monospace}dt{color:var(--dim)}.warn{color:#ffd291}
+</style>
+</head>
+<body><main>
+<header><span class="kicker">Retrieval lab / 01</span><span class="local">OFFLINE · LOOPBACK ONLY</span></header>
+<h1>Grounded Docs Lab</h1>
+<p class="lead">Ask a question about a small policy library. Get the exact sentence and its source, or see why the lab withheld an answer.</p>
+<section><form id="form"><label for="question">Ask the document library</label><div class="inputrow"><input id="question" type="text" required maxlength="500" placeholder="How long are experiment logs retained?" autocomplete="off"><button type="submit" id="submit">Search</button></div></form>
+<div class="chips" aria-label="Sample questions"><button type="button" data-q="How long are experiment logs retained?">Archive retention</button><button type="button" data-q="Who approves a rollback?">Release rollback</button><button type="button" data-q="How much does a new passport cost?">Out of scope</button></div></section>
+<section id="result" aria-live="polite" aria-busy="false"><h2>Evidence desk</h2><p>Choose an example or type a question to inspect the ranking.</p></section>
+<footer>Ilya Nozary · BM25 + character trigram TF-IDF · Extractive search, not an LLM</footer></main>
+<script>
+const box = document.getElementById('question'), results = document.getElementById('result'), submit = document.getElementById('submit');
+function add(parent, tag, content, klass) {
+  const node = document.createElement(tag); node.textContent = content;
+  if (klass) node.className = klass;
+  parent.append(node); return node;
+}
+async function search(question) {
+  if (submit.disabled) return;
+  submit.disabled = true; results.setAttribute('aria-busy', 'true');
+  results.replaceChildren(); add(results, 'h2', 'Evidence desk'); add(results, 'p', 'Ranking passages…');
+  try {
+    const response = await fetch('/api/search', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({question})});
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error || 'Search failed');
+    results.replaceChildren(); add(results, 'h2', 'Evidence desk');
+    if (body.citation) {
+      const c = body.citation;
+      add(results, 'div', 'Answer • verbatim source text', 'status');
+      add(results, 'blockquote', body.answer);
+      const meta = add(results, 'dl', '');
+      for (const [k,v] of [['Source',c.title],['Line span',c.lines.join('–')],['Character span',c.start + ':' + c.end],['Ranking score',c.score.toFixed(4)]]) {
+        const pair = add(meta, 'div', ''); add(pair, 'dt', k); add(pair, 'dd', v);
+      }
+    } else {
+      add(results, 'div', 'Abstained • insufficient evidence', 'status warn');
+      add(results, 'p', 'The best match was weak or too close to another passage. No answer is presented.');
+    }
+    const detail = add(results, 'details', '');
+    add(detail, 'summary', 'Candidate passages (' + body.candidates.length + ') · top-two margin ' + body.margin.toFixed(4));
+    const list = add(detail, 'ol', '');
+    for (const c of body.candidates) add(list, 'li', c.title + ' · line ' + c.lines[0] + ' · ' + c.score.toFixed(4) + ': ' + c.quote);
+  } catch (error) {
+    results.replaceChildren(); add(results, 'h2', 'Search unavailable'); add(results, 'p', error.message, 'warn');
+  } finally { submit.disabled = false; results.setAttribute('aria-busy', 'false'); }
+}
+document.getElementById('form').addEventListener('submit', event => {event.preventDefault(); search(box.value);});
+document.querySelectorAll('[data-q]').forEach(button => button.addEventListener('click', () => {box.value = button.dataset.q; search(box.value);}));
+</script>
+</body></html>
